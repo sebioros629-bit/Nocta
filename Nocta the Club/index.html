@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>NOCTA — The Club | Defy Gravity. Embrace The Night.</title>
+  <meta name="description"
+    content="Nocta The Club — The reimagined heart of Baia Mare's nightlife. Discover our new venue at Amour de l'événement. Premium nightclub experience with electrifying energy.">
+  <meta name="keywords" content="Nocta, nightclub, Baia Mare, nightlife, events, VIP, club, Amour de l'événement">
+  <meta property="og:title" content="NOCTA — The Club">
+  <meta property="og:description"
+    content="Defy Gravity. Embrace The Night. The Ultimate Night Experience in Baia Mare.">
+  <meta property="og:type" content="website">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CANVAS OVERLAY FOR PARTICLE EFFECTS        -->
+  <!-- ═══════════════════════════════════════════ -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- CUSTOM CURSOR                               -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- LOADING SCREEN                              -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <h1 class="loader-logo">NOCTA</h1>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- GLOBAL NAVIGATION                           -->
+  <!-- ═══════════════════════════════════════════ -->
+  <nav id="navbar" class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo" id="nav-logo" aria-label="Nocta Home">
+        <span class="logo-text">NOCTA</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links" id="nav-links">
+          <a href="#hero" class="nav-link" data-i18n="nav.home">HOME</a>
+          <a href="#menu" class="nav-link" data-page="menu" data-i18n="nav.menu">MENU</a>
+          <a href="#book" class="nav-link" data-page="book" data-i18n="nav.book">RESERVATIONS</a>
+          <a href="gallery.html" class="nav-link" data-i18n="nav.gallery">GALLERY</a>
+        </div>
+        <div class="nav-actions">
+          <div class="lang-wrapper">
+            <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">
+              <span class="lang-current" id="lang-current">EN</span>
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M3 5L6 8L9 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </button>
+            <div class="lang-dropdown" id="lang-dropdown">
+              <button class="lang-option active" data-lang="en">English</button>
+              <button class="lang-option" data-lang="ro">Română</button>
+            </div>
+          </div>
+
+          <a href="#book" class="nav-cta-btn" data-i18n="nav.cta">BOOK A TABLE</a>
+
+          <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Floating Booking Button -->
+  <a href="#book" class="floating-book-btn" aria-label="Book a table" data-i18n="footer.book">
+    BOOK A TABLE
+  </a>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-nav-overlay" id="mobile-nav-overlay">
+    <div class="mobile-nav-content">
+      <a href="#menu" class="mobile-nav-link" data-page="menu" data-i18n="nav.menu">MENU</a>
+      <a href="#book" class="mobile-nav-link" data-page="book" data-i18n="nav.book">RESERVATIONS</a>
+      <a href="#location" class="mobile-nav-link" data-i18n="nav.location">LOCATION</a>
+      <a href="gallery.html" class="mobile-nav-link" data-i18n="nav.gallery">GALLERY</a>
+      <div class="mobile-nav-footer">
+        <a href="https://www.instagram.com/nocta.the.club/" target="_blank" rel="noopener">@nocta.the.club</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PAGE: HOME                                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <main id="page-home" class="page active">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-atmosphere">
+        <div class="hero-gradient-top"></div>
+        <div class="hero-gradient-bottom"></div>
+        <div class="hero-lightning" id="hero-lightning"></div>
+        <div class="hero-orbs">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+        </div>
+      </div>
+      <div class="hero-content">
+        <p class="hero-eyebrow reveal-up" data-i18n="hero.eyebrow">DEFY GRAVITY &bull; EMBRACE THE NIGHT</p>
+        <p class="hero-subtitle reveal-up" data-delay="100" data-i18n="hero.subtitle">WELCOME TO</p>
+        <h1 class="hero-title reveal-up" data-delay="200">NOCTA</h1>
+        <p class="hero-tagline reveal-up" data-delay="300" data-i18n="hero.tagline">THE ULTIMATE NIGHT EXPERIENCE.</p>
+      </div>
+
+      <div class="hero-scroll-indicator reveal-up" data-delay="500">
+        <span class="scroll-text" data-i18n="hero.scroll">SCROLL DOWN</span>
+        <div class="scroll-line">
+          <div class="scroll-dot"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section about-section" style="position: relative; overflow: hidden;">
+      <div class="about-bg-glow"></div>
+      <div class="container" style="position: relative; z-index: 2;">
+        <div class="section-line">
+          <div class="line-dot"></div>
+        </div>
+
+        <div class="about-layout-new">
+          <div class="about-text-content">
+            <span class="about-label mono-text" data-i18n="about.label">ABOUT US</span>
+            <h2 class="about-heading-new reveal-up" data-i18n="about.title.new">THE NOCTA<br>EXPERIENCE</h2>
+            <div class="about-divider"></div>
+            <p class="about-desc-new reveal-up" data-delay="100" data-i18n="about.text1">
+              Nocta is the reimagined heart of Baia Mare's nightlife —
+              a space where sound, light, and energy collide.
+            </p>
+            <p class="about-desc-new reveal-up" data-delay="200" data-i18n="about.text2">
+              Designed for unforgettable nights, every detail is
+              crafted to elevate the experience beyond
+              the ordinary.
+            </p>
+
+            <a href="gallery.html" class="btn-gallery reveal-up" data-delay="300">
+              <span data-i18n="about.cta">EXPLORE FULL GALLERY</span>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="about-gallery-wrapper">
+            <div class="about-gallery-stack">
+              <!-- Cards will be cycled via JS -->
+              <div class="gallery-card card-1">
+                <img src="assets/ChatGPT Image May 5, 2026, 09_37_28 PM.png" alt="Barman">
+              </div>
+              <div class="gallery-card card-2">
+                <img src="assets/ChatGPT Image May 5, 2026, 09_37_12 PM.png" alt="Couple">
+              </div>
+              <div class="gallery-card active">
+                <img src="assets/ChatGPT Image May 5, 2026, 09_37_16 PM.png" alt="Club Interior">
+                <div class="card-glow"></div>
+              </div>
+              <div class="gallery-card card-4">
+                <img src="assets/ChatGPT Image May 5, 2026, 09_37_37 PM.png" alt="VIP Experience">
+              </div>
+              <div class="gallery-card card-5">
+                <img src="assets/ChatGPT Image May 5, 2026, 09_37_52 PM.png" alt="Signature Drink">
+              </div>
+            </div>
+
+            <div class="gallery-nav">
+              <button class="nav-btn prev" aria-label="Previous image">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 12H5M5 12L12 19M5 12L12 5" />
+                </svg>
+              </button>
+              <div class="nav-divider"></div>
+              <button class="nav-btn next" aria-label="Next image">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12H19M19 12L12 5M19 12L12 19" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EVENTS SECTION -->
+    <section id="events" class="section events-section">
+      <div class="container">
+        <div class="section-line"></div>
+        <div class="section-header">
+          <h2 class="display-heading reveal-up" data-i18n="events.title">UPCOMING<br>SHOWS</h2>
+        </div>
+        <div class="events-grid-new">
+          <!-- TOP CARD: UNKNOWN ARTIST -->
+          <div class="event-card-top reveal-up">
+            <div class="card-bg">
+              <img src="assets/ChatGPT Image May 5, 2026, 10_18_19 PM.png" alt="Unknown Artist">
+              <div class="card-overlay"></div>
+            </div>
+            <div class="card-content">
+              <span class="card-eyebrow" data-i18n="events.featured.badge">UPCOMING EVENT</span>
+              <span class="card-number">02</span>
+              <h3 class="card-title" data-i18n="events.event1.name">NEXT SHOW: UNKNOWN ARTIST</h3>
+              <div class="card-meta">
+                <p data-i18n="events.event1.meta">April 2026</p>
+              </div>
+              <p class="card-desc" data-i18n="events.featured.desc">The next headliner is in your hands. Vote for the
+                artist you want to see take over Nocta. The community decides.</p>
+              <a href="https://strawpoll.com/kogjRYaYPg6?utm_source=ig&utm_medium=social&utm_content=link_in_bio"
+                target="_blank" rel="noopener" class="btn btn-outline" data-i18n="events.featured.cta">VOTE NOW</a>
+            </div>
+          </div>
+
+          <div class="events-row-bottom">
+            <!-- BOTTOM LEFT: IULY NEAMTU -->
+            <div class="event-card-small reveal-up" data-delay="150">
+              <div class="card-bg">
+                <img src="assets/WhatsApp Image 2026-04-16 at 21.32.45.jpeg" alt="Iuly Neamtu">
+                <div class="card-overlay"></div>
+              </div>
+              <div class="card-content">
+                <span class="card-eyebrow" data-i18n="events.past.badge">PAST EVENT</span>
+                <h3 class="card-title" data-i18n="events.past.title">IULY NEAMTU LIVE AT NOCTA</h3>
+                <div class="card-meta">
+                  <p data-i18n="events.past.meta">April 17, 2026</p>
+                </div>
+                <p class="card-desc-small" data-i18n="events.past.desc">Thank you to everyone who joined us for an
+                  unforgettable night with Iuly Neamtu. The energy, the music, the crowd—this is what Nocta is all
+                  about. Until next time.</p>
+                <a href="gallery.html" class="link-gallery">
+                  <span data-i18n="nav.gallery">VIEW THE GALLERY</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- BOTTOM RIGHT: WHO PLAYS NEXT? -->
+            <div class="event-card-small reveal-up" data-delay="250">
+              <div class="card-bg">
+                <img src="assets/ChatGPT Image May 5, 2026, 10_18_21 PM.png" alt="Who Plays Next?">
+                <div class="card-overlay"></div>
+              </div>
+              <div class="card-content">
+                <span class="card-eyebrow" data-i18n="events.vote.badge">FEATURED EVENT</span>
+                <h3 class="card-title" data-i18n="events.vote.title">WHO PLAYS NEXT?</h3>
+                <p class="card-desc-small" data-i18n="events.vote.desc">We're letting the community choose the next
+                  headliner at Nocta. Cast your vote and shape the next experience.</p>
+                <a href="https://strawpoll.com/kogjRYaYPg6?utm_source=ig&utm_medium=social&utm_content=link_in_bio"
+                  target="_blank" rel="noopener" class="btn btn-primary" data-i18n="events.vote.cta">VOTE NOW</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU HORIZONTAL SCROLL TEASER -->
+    <section id="menu-teaser" class="horizontal-scroll-container">
+      <div class="horizontal-scroll-sticky">
+        <div class="horizontal-scroll-track">
+
+          <!-- Slide 1: Intro Text -->
+          <div class="hs-slide hs-slide-text">
+            <h2 class="display-heading" data-i18n="home.menu.title">PREMIUM<br>TASTES</h2>
+            <p class="hs-desc" data-i18n="home.menu.desc">Experience the finest selection of exclusive spirits,
+              champagne drops, and expertly crafted long drinks.</p>
+            <div class="hs-indicator">
+              <span data-i18n="home.menu.scroll">SCROLL TO EXPLORE</span>
+              <div class="hs-line"></div>
+            </div>
+          </div>
+
+          <!-- Slide 2: Popular Item (NEW) -->
+          <div class="hs-slide hs-slide-card">
+            <div class="hs-card">
+              <div class="hs-card-img">
+                <img src="assets/don_julio_1942.png" alt="Don Julio 1942"
+                  style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+              </div>
+              <div class="hs-card-info">
+                <span class="hs-cat" data-i18n="home.menu.popular">POPULAR CHOICE</span>
+                <h3 class="hs-title">Don Julio 1942</h3>
+                <span class="hs-price">1800 ron</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 3: Feature Bottle -->
+          <div class="hs-slide hs-slide-card">
+            <div class="hs-card">
+              <div class="hs-card-img">
+                <img src="assets/bumbu_rum.png" alt="Bumbu Rum"
+                  style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+              </div>
+              <div class="hs-card-info">
+                <span class="hs-cat" data-i18n="home.menu.rum">RUM CUVÉE</span>
+                <h3 class="hs-title">Bumbu Original</h3>
+                <span class="hs-price">450 ron</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 4: Feature Tequila -->
+          <div class="hs-slide hs-slide-card">
+            <div class="hs-card">
+              <div class="hs-card-img">
+                <img src="assets/clase_azul.png" alt="Clase Azul Tequila"
+                  style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+              </div>
+              <div class="hs-card-info">
+                <span class="hs-cat" data-i18n="home.menu.tequila">TEQUILA PLATA</span>
+                <h3 class="hs-title">Clase Azul Plata</h3>
+                <span class="hs-price">1000 ron</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 5: Feature Vodka -->
+          <div class="hs-slide hs-slide-card">
+            <div class="hs-card">
+              <div class="hs-card-img">
+                <img src="assets/grey_goose_night.png" alt="Grey Goose Vodka"
+                  style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+              </div>
+              <div class="hs-card-info">
+                <span class="hs-cat" data-i18n="home.menu.vodka">VODKA EDITION</span>
+                <h3 class="hs-title">Grey Goose Night Exclusive</h3>
+                <span class="hs-price">500 ron</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide 5: CTA -->
+          <div class="hs-slide hs-slide-cta">
+            <h2 class="hs-cta-text" data-i18n="home.menu.library">THE FULL<br><span class="title-accent"
+                style="color:var(--purple);">LIBRARY</span>
+            </h2>
+            <a href="#menu" class="btn btn-primary btn-large hs-btn" data-i18n="home.menu.btn">
+              <span>EXPLORE FULL MENU</span>
+              <svg width="20" height="20" viewBox="0 0 16 16" fill="none">
+                <path d="M4 12L12 4M12 4H6M12 4V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKAGES SECTION -->
+    <section id="packages" class="section packages-section">
+      <div class="container">
+        <div class="section-line"></div>
+        <h2 class="display-heading reveal-up" data-i18n="packages.title">INITIATE<br>DESCENT</h2>
+        <p class="section-subtitle reveal-up" data-delay="100" data-i18n="packages.subtitle">Membership & Exclusive
+          Access</p>
+        <div class="promo-banner reveal-up" data-delay="150">
+          <span class="promo-badge">⚡</span>
+          <p data-i18n="packages.promo">Special Offer: 3+1 FREE! Bring 3 friends, and one enters for free!</p>
+        </div>
+        <div class="packages-grid">
+          <div class="package-card reveal-up" data-delay="200">
+            <div class="package-header">
+              <span class="package-label" data-i18n="packages.general.label">ENTRY</span>
+              <h3 class="package-name" data-i18n="packages.general.name">General Access</h3>
+            </div>
+            <div class="package-pricing">
+              <span class="price-original">399.96 LEI</span>
+              <span class="price-current">299.97 LEI</span>
+            </div>
+            <ul class="package-features">
+              <li data-i18n="packages.general.f1">Main floor access</li>
+              <li data-i18n="packages.general.f2">Standard bar service</li>
+              <li data-i18n="packages.general.f3">Live event entry</li>
+            </ul>
+            <a href="https://www.livetickets.ro/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="packages.general.cta">
+              <span>Select</span>
+            </a>
+          </div>
+          <div class="package-card package-card-featured reveal-up" data-delay="300">
+            <div class="package-badge">⚡ <!-- Română: RECOMANDAT --><span
+                data-i18n="packages.vip.badge">RECOMMENDED</span></div>
+            <div class="package-header">
+              <span class="package-label" data-i18n="packages.vip.label">PREMIUM</span>
+              <h3 class="package-name" data-i18n="packages.vip.name">VIP Access</h3>
+            </div>
+            <div class="package-pricing">
+              <span class="price-original">519.96 LEI</span>
+              <span class="price-current">389.97 LEI</span>
+            </div>
+            <ul class="package-features">
+              <li data-i18n="packages.vip.f1">VIP lounge access</li>
+              <li data-i18n="packages.vip.f2">Premium bar service</li>
+              <li data-i18n="packages.vip.f3">Priority entry</li>
+              <li data-i18n="packages.vip.f4">Reserved seating</li>
+            </ul>
+            <a href="https://www.livetickets.ro/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="packages.vip.cta">
+              <span>Select VIP</span>
+            </a>
+          </div>
+          <div class="package-card reveal-up" data-delay="400">
+            <div class="package-header">
+              <span class="package-label" data-i18n="packages.group.label">GROUP</span>
+              <h3 class="package-name" data-i18n="packages.group.name">3+1 Free</h3>
+            </div>
+            <div class="package-pricing">
+              <span class="price-current" data-i18n="packages.group.price">Best Value</span>
+            </div>
+            <ul class="package-features">
+              <li data-i18n="packages.group.f1">4th person enters free</li>
+              <li data-i18n="packages.group.f2">Group reservation</li>
+              <li data-i18n="packages.group.f3">Available on all tiers</li>
+            </ul>
+            <a href="https://www.livetickets.ro/" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="packages.group.cta">
+              <span>Select Group</span>
+            </a>
+          </div>
+        </div>
+        <p class="packages-note reveal-up" data-delay="500" data-i18n="packages.note">Limited Availability. Tickets
+          exclusively online via LiveTickets.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PAGE: MENU                                  -->
+  <!-- ═══════════════════════════════════════════ -->
+  <main id="page-menu" class="page">
+
+    <!-- MENU HERO -->
+    <section class="menu-hero">
+      <div class="menu-hero-bg">
+        <div class="hero-gradient-top"></div>
+        <div class="menu-hero-gradient"></div>
+      </div>
+      <div class="container">
+        <p class="menu-hero-eyebrow reveal-up" data-i18n="menu.eyebrow">CURATED · LIBATIONS</p>
+        <h1 class="menu-hero-title reveal-up" data-delay="100" data-i18n="nav.menu">
+          MENU
+        </h1>
+      </div>
+    </section>
+
+    <!-- DRINKS BY THE GLASS -->
+    <section class="section menu-section" id="menu-by-glass">
+      <div class="container">
+        <div class="section-line"></div>
+        <div class="menu-section-layout">
+          <div class="menu-section-left">
+            <h2 class="display-heading reveal-up" data-i18n="menu.glass.title">BY THE<br>GLASS</h2>
+            <div class="vertical-accent-text" aria-hidden="true" data-i18n="menu.glass.accent">SERVES</div>
+          </div>
+          <div class="menu-section-right">
+
+            <div class="reveal-up" data-delay="100">
+              <h4 class="spirits-cat" data-i18n="menu.cat.longdrinks">LONG DRINKS (0,33 L) <span
+                  style="float:right;color:var(--white);">30 RON</span>
+              </h4>
+              <div class="menu-item-simple"><span class="menu-item-name">Vodka Juice</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Whisky Cola</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Cuba Libre</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Aperitivo Spritz</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Mojito</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Hugo</span></div>
+            </div>
+
+            <div class="reveal-up" data-delay="150" style="margin-top: 48px;">
+              <h4 class="spirits-cat" data-i18n="menu.cat.shots">SHOTS (0,02 L) <span
+                  style="float:right;color:var(--white);">15 RON</span></h4>
+              <div class="menu-item-simple"><span class="menu-item-name">Kamikaze</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Jägermeister</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Tequila</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Rom</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Whisky Mix</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Vodka Mix</span></div>
+            </div>
+
+            <div class="reveal-up" data-delay="200" style="margin-top: 48px;">
+              <h4 class="spirits-cat" data-i18n="menu.cat.wineglass">WINE / PROSECCO LA PAHAR (0,15 L) <span
+                  style="float:right;color:var(--white);">25
+                  RON</span></h4>
+              <div class="menu-item-simple"><span class="menu-item-name">Vast Alb / Roze</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Vezzo Prosecco</span></div>
+            </div>
+
+            <div class="reveal-up" data-delay="250" style="margin-top: 48px;">
+              <h4 class="spirits-cat" data-i18n="menu.cat.beer">BEER (0,355 L) <span
+                  style="float:right;color:var(--white);">20 RON</span></h4>
+              <div class="menu-item-simple"><span class="menu-item-name">Corona</span></div>
+            </div>
+
+            <div class="reveal-up" data-delay="300" style="margin-top: 48px;">
+              <h4 class="spirits-cat" data-i18n="menu.cat.softs">SOFT DRINKS</h4>
+              <div class="menu-item-simple"><span class="menu-item-name" data-i18n="menu.item.water_still">Apă plată
+                  0,5l</span><span class="menu-item-price">15 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name" data-i18n="menu.item.water_sparkling">Apă
+                  minerală 0,5l</span><span class="menu-item-price">15 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Cola 0,33l</span><span
+                  class="menu-item-price">15 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Tonic 0,20l</span><span
+                  class="menu-item-price">15 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Schweppes 0,33l</span><span
+                  class="menu-item-price">15 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Red Bull 0,25l</span><span
+                  class="menu-item-price">20 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name" data-i18n="menu.item.santal">Santal 1L (Mere /
+                  Portocale roșii /
+                  Cranberry)</span><span class="menu-item-price">30 RON</span></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMO BY BOTTLE -->
+    <section class="section menu-section" id="menu-bottles">
+      <div class="container">
+        <div class="section-line"></div>
+        <div class="menu-section-layout">
+          <div class="menu-section-left">
+            <h2 class="display-heading reveal-up" data-i18n="menu.bottle.title">PROMO BY<br>BOTTLE</h2>
+            <div class="vertical-accent-text" aria-hidden="true" data-i18n="menu.bottle.accent">BOTTLE SERVICE</div>
+          </div>
+          <div class="menu-section-right">
+
+            <p class="reveal-up" data-i18n="menu.bottle.note"
+              style="font-family:var(--font-mono);font-size:0.75rem;color:var(--purple-bright);margin-top:0;margin-bottom:48px;border:1px solid rgba(168,85,247,0.2);padding:14px;background:rgba(168,85,247,0.05);text-align:center;">
+              BOTTLE INC. DRINKS: Rom, Whiskey, Vodka, Gin <br><br> Drinks = 1L Juice / 2 Red Bull 0,25 / 3 Coca Cola
+              0,25 / 3 Schweppes 0,25</p>
+
+            <div class="reveal-up" data-delay="100">
+              <h4 class="spirits-cat" data-i18n="menu.cat.vodka">VODKA (0,7 L)</h4>
+              <div class="menu-item-simple"><span class="menu-item-name">Grey Goose Night Edition</span><span
+                  class="menu-item-price">500 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Ostoya Black</span><span
+                  class="menu-item-price">400 RON</span></div>
+            </div>
+
+            <div class="reveal-up" data-delay="150" style="margin-top: 48px;">
+              <h4 class="spirits-cat" data-i18n="menu.cat.rum">RUM (0,7 L)</h4>
+              <div class="menu-item-simple"><span class="menu-item-name">Bumbu Original</span><span
+                  class="menu-item-price">450 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Havana Club Seleccion</span><span
+                  class="menu-item-price">580 RON</span></div>
+            </div>
+
+            <div class="reveal-up" data-delay="200" style="margin-top: 48px;">
+              <h4 class="spirits-cat" data-i18n="menu.cat.whisky">WHISKY (0,7 L)</h4>
+              <div class="menu-item-simple"><span class="menu-item-name">Chivas</span><span class="menu-item-price">460
+                  RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Remy Martini</span><span
+                  class="menu-item-price">560 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Jameson Black</span><span
+                  class="menu-item-price">460 RON</span></div>
+            </div>
+
+            <div class="reveal-up" data-delay="250" style="margin-top: 48px;">
+              <h4 class="spirits-cat" data-i18n="menu.cat.gin">GIN (0,7 L)</h4>
+              <div class="menu-item-simple"><span class="menu-item-name">Malfy Gin Originale</span><span
+                  class="menu-item-price">400 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Malfy Gin Rosa</span><span
+                  class="menu-item-price">400 RON</span></div>
+            </div>
+
+            <div class="reveal-up" data-delay="300" style="margin-top: 48px;">
+              <h4 class="spirits-cat" data-i18n="menu.cat.tequila">TEQUILA (0,7 L)</h4>
+              <div class="menu-item-simple"><span class="menu-item-name">Avion Silver</span><span
+                  class="menu-item-price">500 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Azul Plata</span><span
+                  class="menu-item-price">1000 RON</span></div>
+            </div>
+
+            <div class="reveal-up" data-delay="350" style="margin-top: 48px;">
+              <h4 class="spirits-cat" data-i18n="menu.cat.winebottles">WINE BOTTLES (0,75 L)</h4>
+              <div class="menu-item-simple"><span class="menu-item-name">Sole Chardonnay</span><span
+                  class="menu-item-price">220 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Muse White</span><span
+                  class="menu-item-price">220 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Muse Night (Roze)</span><span
+                  class="menu-item-price">220 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Implicit Fetească Neagră (Roșu)</span><span
+                  class="menu-item-price">140 RON</span></div>
+            </div>
+
+            <div class="reveal-up" data-delay="400" style="margin-top: 48px;">
+              <h4 class="spirits-cat" data-i18n="menu.cat.prosecco">PROSECCO (0,75 L)</h4>
+              <div class="menu-item-simple"><span class="menu-item-name">Asti Martini</span><span
+                  class="menu-item-price">160 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Vezzo Prosecco</span><span
+                  class="menu-item-price">120 RON</span></div>
+            </div>
+
+            <div class="reveal-up" data-delay="450" style="margin-top: 48px;">
+              <h4 class="spirits-cat" data-i18n="menu.cat.sparkling">SPARKLING (0,75 L)</h4>
+              <div class="menu-item-simple"><span class="menu-item-name">Mumm Grand Cordon Rosé</span><span
+                  class="menu-item-price">600 RON</span></div>
+              <div class="menu-item-simple"><span class="menu-item-name">Belaire Rose Fantome</span><span
+                  class="menu-item-price">490 RON</span></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESCENT CTA -->
+    <section class="section descent-section">
+      <div class="descent-bg">
+        <img src="assets/ChatGPT Image May 5, 2026, 08_17_33 PM (1).png" alt="Nocta Descent">
+        <div class="descent-overlay"></div>
+      </div>
+      <div class="container">
+        <div class="descent-content">
+          <span class="descent-eyebrow reveal-up" data-i18n="descent.eyebrow">FINAL CALL</span>
+          <h2 class="descent-title reveal-up" data-delay="100" data-i18n="descent.title">INITIATE<br>DESCENT</h2>
+          <div class="descent-divider reveal-up" data-delay="150"></div>
+          <a href="#book" class="btn btn-primary btn-large reveal-up" data-delay="200">
+            <span data-i18n="descent.cta">EXPERIENCE NOCTA</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- PAGE: BOOKING                               -->
+  <!-- ═══════════════════════════════════════════ -->
+  <main id="page-book" class="page">
+
+    <section class="booking-section">
+      <div class="booking-layout">
+        <!-- LEFT COLUMN -->
+        <div class="booking-left">
+          <div class="booking-left-content">
+            <p class="booking-eyebrow reveal-up" data-i18n="book.eyebrow">THE INNER CIRCLE</p>
+            <h1 class="booking-title reveal-up" data-delay="100">
+              <span>SECURE</span>
+              <span class="title-accent">THE VOID</span>
+            </h1>
+            <p class="booking-desc reveal-up" data-delay="200" data-i18n="book.desc">Access is a privilege. Membership
+              is an echo. Request your place within the monochromatic architecture of NOCTA's private chambers.</p>
+          </div>
+          <div class="booking-left-image reveal-up" data-delay="300">
+            <!-- Image placeholder: Dark corridor with atmospheric lighting -->
+            <div class="placeholder-visual-booking">
+              <div class="placeholder-gradient"></div>
+              <div class="placeholder-lines">
+                <div class="p-line"></div>
+                <div class="p-line"></div>
+                <div class="p-line"></div>
+              </div>
+            </div>
+            <div class="live-badge">
+              <span class="live-dot"></span>
+              <span data-i18n="book.live">LIVE AVAILABILITY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN — FORM -->
+        <div class="booking-right">
+          <form id="booking-form" class="booking-form" novalidate>
+
+            <!-- Step 01: Identity -->
+            <div class="form-step reveal-up" data-delay="100">
+              <div class="step-header">
+                <span class="step-number">01</span>
+                <span class="step-label" data-i18n="book.step1">IDENTITY</span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="book-name" class="form-label" data-i18n="book.name.label">FULL NAME</label>
+                  <!-- Română: NUME COMPLET -->
+                  <input type="text" id="book-name" name="name" class="form-input" placeholder="Alexander Vane"
+                    data-i18n="book.name.placeholder" required>
+                </div>
+                <div class="form-group">
+                  <label for="book-email" class="form-label" data-i18n="book.email.label">CONTACT EMAIL</label>
+                  <!-- Română: E-MAIL DE CONTACT -->
+                  <input type="email" id="book-email" name="email" class="form-input" placeholder="vane@void.com"
+                    data-i18n="book.email.placeholder" required>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="book-phone" class="form-label" data-i18n="book.phone.label">PHONE</label>
+                  <!-- Română: TELEFON -->
+                  <input type="tel" id="book-phone" name="phone" class="form-input" placeholder="+40 7XX XXX XXX"
+                    data-i18n="book.phone.placeholder">
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 02: Frequency -->
+            <div class="form-step reveal-up" data-delay="200">
+              <div class="step-header">
+                <span class="step-number">02</span>
+                <span class="step-label" data-i18n="book.step2">FREQUENCY</span>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="book-date" class="form-label" data-i18n="book.date.label">DATE</label>
+                  <!-- Română: DATA -->
+                  <input type="date" id="book-date" name="date" class="form-input" required>
+                </div>
+                <div class="form-group">
+                  <label for="book-guests" class="form-label" data-i18n="book.guests.label">PARTY SIZE</label>
+                  <!-- Română: MĂRIME GRUP -->
+                  <select id="book-guests" name="guests" class="form-input form-select">
+                    <option value="1">01 PERS.</option>
+                    <option value="2">02 PERS.</option>
+                    <option value="3">03 PERS.</option>
+                    <option value="4" selected>04 PERS.</option>
+                    <option value="5">05 PERS.</option>
+                    <option value="6">06 PERS.</option>
+                    <option value="8">08 PERS.</option>
+                    <option value="10">10+ PERS.</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group form-group-full">
+                  <label for="book-time" class="form-label" data-i18n="book.time.label">ARRIVAL TIME</label>
+                  <!-- Română: ORA SOSIRII -->
+                  <select id="book-time" name="time" class="form-input form-select">
+                    <option value="21:00">21:00</option>
+                    <option value="22:00" selected>22:00</option>
+                    <option value="23:00">23:00</option>
+                    <option value="00:00">00:00</option>
+                    <option value="01:00">01:00</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 03: Tier -->
+            <div class="form-step reveal-up" data-delay="300">
+              <div class="step-header">
+                <span class="step-number">03</span>
+                <span class="step-label" data-i18n="book.step3">TIER</span>
+              </div>
+              <div class="tier-cards">
+                <label class="tier-card" for="tier-bar">
+                  <input type="radio" id="tier-bar" name="tier" value="bar" class="tier-radio">
+                  <div class="tier-card-inner">
+                    <span class="tier-label" data-i18n="book.tier1.label">THE BAR</span>
+                    <span class="tier-level">LVL 1</span>
+                  </div>
+                </label>
+                <label class="tier-card tier-card-featured" for="tier-vip">
+                  <input type="radio" id="tier-vip" name="tier" value="vip" class="tier-radio" checked>
+                  <div class="tier-card-inner">
+                    <span class="tier-badge-icon">⚡</span>
+                    <span class="tier-label" data-i18n="book.tier2.label">MAIN FLOOR</span>
+                    <span class="tier-level tier-level-accent">VIP</span>
+                  </div>
+                </label>
+                <label class="tier-card" for="tier-elite">
+                  <input type="radio" id="tier-elite" name="tier" value="elite" class="tier-radio">
+                  <div class="tier-card-inner">
+                    <span class="tier-label" data-i18n="book.tier3.label">THE VAULT</span>
+                    <span class="tier-level">ELITE</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 04: Special Requests -->
+            <div class="form-step reveal-up" data-delay="350">
+              <div class="step-header">
+                <span class="step-number">04</span>
+                <span class="step-label" data-i18n="book.step4">REQUESTS</span>
+              </div>
+              <div class="form-group">
+                <label for="book-requests" class="form-label" data-i18n="book.requests.label">SPECIAL REQUESTS</label>
+                <!-- Română: CERINȚE SPECIALE -->
+                <textarea id="book-requests" name="requests" class="form-input form-textarea" rows="3"
+                  placeholder="Any special requirements..." data-i18n="book.requests.placeholder"></textarea>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-submit reveal-up" data-delay="400">
+              <button type="submit" class="btn btn-primary btn-submit" id="book-submit">
+                <span data-i18n="book.submit">FINALIZE RESERVATION</span>
+              </button>
+              <p class="form-disclaimer" data-i18n="book.disclaimer">BY SUBMITTING, YOU AGREE TO OUR CODE OF CONDUCT AND
+                EXCLUSIVE SILENCE POLICY.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- GLOBAL FOOTER                               -->
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- GLOBAL FOOTER                               -->
+  <!-- ═══════════════════════════════════════════ -->
+  <footer id="location" class="site-footer">
+    <div class="container">
+      <div class="footer-top reveal-up">
+        <div class="footer-col">
+          <div class="footer-icon-ring">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-map-pin">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <div class="footer-col-content">
+            <h4 class="footer-col-title" data-i18n="location.label1">LOCATION</h4>
+            <p class="footer-col-text">Strada Europa nr. 92<br>Recea, Baia Mare<br>Romania</p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-icon-ring">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-layers">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+          </div>
+          <div class="footer-col-content">
+            <h4 class="footer-col-title" data-i18n="location.label2">SECTIONS</h4>
+            <div class="footer-nav-list">
+              <a href="#menu" class="footer-nav-link" data-i18n="nav.menu">MENU</a>
+              <a href="#book" class="footer-nav-link" data-i18n="nav.book">RESERVATIONS</a>
+              <a href="#location" class="footer-nav-link" data-i18n="nav.location">LOCATION</a>
+              <a href="gallery.html" class="footer-nav-link" data-i18n="nav.gallery">GALLERY</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <div class="footer-icon-ring">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-at-sign">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94" />
+            </svg>
+          </div>
+          <div class="footer-col-content">
+            <h4 class="footer-col-title" data-i18n="location.label3">CONNECT</h4>
+            <div class="footer-connect-list">
+              <a href="https://www.instagram.com/nocta.the.club/" target="_blank" class="footer-connect-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                  class="lucide lucide-instagram">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>nocta.the.club</span>
+              </a>
+              <a href="mailto:contact@noctatheclub.com" class="footer-connect-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                  class="lucide lucide-mail">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <span>contact@noctatheclub.com</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-map-section reveal-up" data-delay="100">
+        <div class="footer-map-container">
+          <!-- Google Maps Iframe -->
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2689.444648784157!2d23.5186!3d47.6338!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4737d95959595959%3A0x5959595959595959!2sStrada%20Europa%2092%2C%20Recea%20437225!5e0!3m2!1sen!2sro!4v1714932000000!5m2!1sen!2sro"
+            width="100%" height="100%" style="border:0; filter: grayscale(1) invert(0.9) contrast(1.2) brightness(0.8);"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+
+          <div class="map-overlay-static">
+            <a href="https://www.google.com/maps/search/?api=1&query=Strada+Europa+92,+Recea,+Baia+Mare,+Romania"
+              target="_blank" class="btn-map-open">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-external-link">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" x2="21" y1="14" y2="3" />
+              </svg>
+              <span data-i18n="location.openMaps">OPEN IN MAPS</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span class="footer-logo">NOCTA</span>
+          <p class="footer-copy" data-i18n="footer.copy">&copy; 2026 Nocta. All rights reserved.</p>
+        </div>
+
+        <div class="footer-bottom-right">
+          <a href="privacy-policy.html" class="footer-bottom-link" data-i18n="footer.privacy">PRIVACY POLICY</a>
+          <a href="terms-and-conditions.html" class="footer-bottom-link" data-i18n="footer.terms">TERMS & CONDITIONS</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- TOAST NOTIFICATION                          -->
+  <!-- ═══════════════════════════════════════════ -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════════════════ -->
+  <!-- SCRIPTS                                     -->
+  <!-- ═══════════════════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="effects.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
